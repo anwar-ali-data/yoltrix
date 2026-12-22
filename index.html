@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YOLTRIX – bookkeeping where AI suggests and verification proves</title>
+<meta name="description" content="YOLTRIX reads a bank statement PDF, proves every line three ways, then categorises, reconciles and closes the month. Built by Anwar Ali. Imaginary demo data.">
+<meta property="og:title" content="YOLTRIX – AI suggests. Verification proves.">
+<meta property="og:description" content="YOLTRIX reads a bank statement PDF, proves every line three ways, then categorises, reconciles and closes the month. Built by Anwar Ali. Imaginary demo data.">
+<meta property="og:image" content="images/chapter1-1.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0;background:#FFFFFF;font-family:'Inter',system-ui,sans-serif;color:#191919;-webkit-font-smoothing:antialiased}
+a{color:#8C6A1C}a:hover{color:#6B5014}
+.num{font-variant-numeric:tabular-nums}
+</style>
+
+<style>img{max-width:100%;height:auto}@media(max-width:640px){h1{font-size:40px!important}}</style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div style="width: 100%; min-height: 100vh; background: #FFFFFF">
+
+<!-- Top bar -->
+<div style="background: #141414; border-bottom: 1px solid #2A2A2A">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 12px">
+<svg width="34" height="34" viewBox="0 0 34 34" role="img" aria-label="YOLTRIX mark"><rect width="34" height="34" rx="6" fill="#141414"/><circle cx="15" cy="15" r="8.5" fill="none" stroke="#C9A24A" stroke-width="2.2"/><path d="M11.2 15.2l2.6 2.6 4.8-5.2" fill="none" stroke="#C9A24A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.3 21.3l6 6" stroke="#C9A24A" stroke-width="2.6" stroke-linecap="round"/></svg>
+<span style="font-weight: 800; letter-spacing: 0.14em; color: #C9A24A; font-size: 18px">YOLTRIX™</span>
+</div>
+<div style="display: flex; align-items: center; gap: 24px; flex-wrap: wrap">
+<a href="#convert" style="color: #BDB6A6; text-decoration: none; font-size: 14px">PDF conversion</a>
+<a href="#how" style="color: #BDB6A6; text-decoration: none; font-size: 14px">How it works</a>
+<a href="#construction" style="color: #BDB6A6; text-decoration: none; font-size: 14px">Construction</a>
+<a href="#roadmap" style="color: #BDB6A6; text-decoration: none; font-size: 14px">Roadmap</a>
+<a href="demo/" style="color: #C9A24A; text-decoration: none; font-size: 14px; font-weight: 600">Try the demo</a>
+<a href="#builder" style="color: #BDB6A6; text-decoration: none; font-size: 14px">The builder</a>
+</div>
+</div>
+</div>
+
+<!-- Hero -->
+<div style="background: #141414">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #C9A24A">BOOKKEEPING · BUILT BY A FINANCE MANAGER</div>
+<h1 style="margin: 0; font-size: 60px; line-height: 1.04; font-weight: 800; letter-spacing: -0.025em; color: #FFFFFF">AI suggests.<br>Verification proves.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #BDB6A6; max-width: 520px">YOLTRIX reads a bank statement, proves every line to the cent, categorises each transaction with a reason, and walks the month to a clean close. Client data stays on the computer.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px">
+<a href="demo/" style="background: #C9A24A; color: #141414; text-decoration: none; font-weight: 700; font-size: 15px; padding: 15px 24px; border-radius: 6px">Try it yourself</a>
+<a href="#how" style="border: 1px solid #4A4640; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px; padding: 14px 24px; border-radius: 6px">See how it works</a>
+</div>
+</div>
+<div style="flex: 1 1 560px; min-width: 0">
+<div style="border-radius: 12px; overflow: hidden; border: 1px solid #3A3630; background: #FFFFFF">
+<div style="height: 30px; background: #1F1F1F; display: flex; align-items: center; gap: 7px; padding: 0 12px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #4A4640"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #4A4640"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #4A4640"></span></div>
+<img src="images/home.jpg" alt="YOLTRIX home screen: the work that needs you today, then your clients" style="display: block; width: 100%; height: auto">
+</div>
+</div>
+</div>
+</div>
+
+<!-- Proof strip -->
+<div style="border-bottom: 1px solid #E4DFD3">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 6px"><div class="num" style="font-size: 40px; font-weight: 800; color: #141414">3</div><div style="font-size: 15px; line-height: 1.5; color: #6F6A60">independent checks on every statement: bank totals, running balance, a second reader</div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div class="num" style="font-size: 40px; font-weight: 800; color: #141414">1,908</div><div style="font-size: 15px; line-height: 1.5; color: #6F6A60">automated self-tests run before every change, with 0 failing</div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div class="num" style="font-size: 40px; font-weight: 800; color: #141414">$0.00</div><div style="font-size: 15px; line-height: 1.5; color: #6F6A60">the only reconciliation difference it accepts</div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div class="num" style="font-size: 40px; font-weight: 800; color: #141414">Local</div><div style="font-size: 15px; line-height: 1.5; color: #6F6A60">client data stays on the computer; no AI model sees it without consent</div></div>
+</div>
+</div>
+
+<!-- Star: PDF conversion -->
+<div id="convert" style="background: #141414">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #C9A24A">STAR FEATURE · PDF CONVERSION</div>
+<h2 style="margin: 0; font-size: 40px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; color: #FFFFFF">From bank PDF to clean books in one step.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #BDB6A6">Drop in a statement PDF. YOLTRIX reads every line, proves it against the bank's own totals, and hands back a clean Excel workbook or a file ready to import into QuickBooks or Xero. No retyping, and no line it hasn't checked.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 13px; font-weight: 600; color: #BDB6A6">Before: the bank's PDF</div>
+<img src="images/statement.jpg" alt="Bank statement PDF from an imaginary bank for an imaginary renovation contractor" style="display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid #3A3630">
+</div>
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 13px; font-weight: 600; color: #C9A24A">After: proved and converted</div>
+<div style="background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: #F6F1E3; color: #6B5014; font-size: 14px"><b>Proved</b><span>18 of 18 lines · totals, running balance and a second reader all agree</span></div>
+<div style="overflow-x: auto"><table style="width: 100%; border-collapse: collapse"><thead><tr><th style="text-align: left; font-weight: 500; font-size: 12px; color: #6F6A60; background: #FAF8F3; padding: 9px 10px; border-bottom: 1px solid #E4DFD3">Date</th><th style="text-align: left; font-weight: 500; font-size: 12px; color: #6F6A60; background: #FAF8F3; padding: 9px 10px; border-bottom: 1px solid #E4DFD3">Description</th><th style="text-align: left; font-weight: 500; font-size: 12px; color: #6F6A60; background: #FAF8F3; padding: 9px 10px; border-bottom: 1px solid #E4DFD3; text-align: right">Money out</th><th style="text-align: left; font-weight: 500; font-size: 12px; color: #6F6A60; background: #FAF8F3; padding: 9px 10px; border-bottom: 1px solid #E4DFD3; text-align: right">Money in</th><th style="text-align: left; font-weight: 500; font-size: 12px; color: #6F6A60; background: #FAF8F3; padding: 9px 10px; border-bottom: 1px solid #E4DFD3; text-align: right">Balance</th></tr></thead><tbody>
+<tr><td style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; white-space: nowrap">Oct 02</td><td style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919">E-TRANSFER RECEIVED HALVORSEN</td><td class="num" style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; text-align: right"></td><td class="num" style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; text-align: right">$18,500.00</td><td class="num" style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; text-align: right">$49,920.55</td></tr>
+<tr><td style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; white-space: nowrap">Oct 03</td><td style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919">HOME DEPOT #7041</td><td class="num" style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; text-align: right">$2,384.16</td><td class="num" style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; text-align: right"></td><td class="num" style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; text-align: right">$47,536.39</td></tr>
+<tr><td style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; white-space: nowrap">Oct 04</td><td style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919">SUNBELT RENTALS</td><td class="num" style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; text-align: right">$612.40</td><td class="num" style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; text-align: right"></td><td class="num" style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; text-align: right">$46,923.99</td></tr>
+<tr><td style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; white-space: nowrap">Oct 05</td><td style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919">PETRO-CANADA 4417</td><td class="num" style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; text-align: right">$148.92</td><td class="num" style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; text-align: right"></td><td class="num" style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; text-align: right">$46,775.07</td></tr>
+<tr><td style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; white-space: nowrap">Oct 08</td><td style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919">GREYWOOD LUMBER</td><td class="num" style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; text-align: right">$4,215.80</td><td class="num" style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; text-align: right"></td><td class="num" style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; text-align: right">$42,559.27</td></tr>
+<tr><td style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; white-space: nowrap">Oct 09</td><td style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919">TELUS MOBILITY</td><td class="num" style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; text-align: right">$186.45</td><td class="num" style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; text-align: right"></td><td class="num" style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; text-align: right">$42,372.82</td></tr>
+<tr><td style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; white-space: nowrap">Oct 10</td><td style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919">WSIB PREMIUM</td><td class="num" style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; text-align: right">$942.30</td><td class="num" style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; text-align: right"></td><td class="num" style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; text-align: right">$41,430.52</td></tr>
+<tr><td style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; white-space: nowrap">Oct 12</td><td style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919">EFT NORTHSHORE ELECTRIC LTD</td><td class="num" style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; text-align: right">$6,780.00</td><td class="num" style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; text-align: right"></td><td class="num" style="padding: 9px 10px; border-bottom: 1px solid #E4DFD3; font-size: 13px; color: #191919; text-align: right">$34,650.52</td></tr>
+<tr><td colspan="5" style="padding: 9px 10px; font-size: 13px; color: #6F6A60">…10 more lines, closing balance $56,537.70</td></tr>
+</tbody></table></div>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<span style="border: 1px solid #4A4640; color: #FFFFFF; font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 999px">Excel workbook</span>
+<span style="border: 1px solid #4A4640; color: #FFFFFF; font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 999px">CSV for QuickBooks or Xero</span>
+</div>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; color: #8A8478">Lakeshore Commerce Bank and Cedarline Renovations Ltd. are imaginary. The converted lines are the ones YOLTRIX read from this PDF.</p>
+</div>
+</div>
+
+<!-- Journey -->
+<div id="how" style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 48px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 720px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #8C6A1C">THE L·U·C·A JOURNEY</div>
+<h2 style="margin: 0; font-size: 40px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; color: #141414">Every month moves through four stages, always in order.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #6F6A60">A stage is done only when YOLTRIX can prove it. Nobody ticks a stage done by hand.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<div style="border: 1px solid #E4DFD3; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><div style="width: 36px; height: 36px; border-radius: 18px; background: #141414; color: #C9A24A; display: flex; align-items: center; justify-content: center; font-weight: 700">1</div><div style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; color: #8C6A1C">LEARN</div><div style="font-size: 20px; font-weight: 700; color: #141414">Capture the data</div><div style="font-size: 15px; line-height: 1.55; color: #6F6A60">Bank statements read and proved against the bank's own totals. Receipts and bills come in.</div></div>
+<div style="border: 1px solid #E4DFD3; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><div style="width: 36px; height: 36px; border-radius: 18px; background: #141414; color: #C9A24A; display: flex; align-items: center; justify-content: center; font-weight: 700">2</div><div style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; color: #8C6A1C">UNDERSTAND</div><div style="font-size: 20px; font-weight: 700; color: #141414">Make sense of it</div><div style="font-size: 15px; line-height: 1.55; color: #6F6A60">Every line gets a category and the reason for it. What the bank can't tell you becomes a question for the client.</div></div>
+<div style="border: 1px solid #E4DFD3; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><div style="width: 36px; height: 36px; border-radius: 18px; background: #141414; color: #C9A24A; display: flex; align-items: center; justify-content: center; font-weight: 700">3</div><div style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; color: #8C6A1C">CONTROL</div><div style="font-size: 20px; font-weight: 700; color: #141414">Prove it is right</div><div style="font-size: 15px; line-height: 1.55; color: #6F6A60">Reconciliation, GST/HST and a month-end close that lists everything still open.</div></div>
+<div style="border: 1px solid #E4DFD3; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><div style="width: 36px; height: 36px; border-radius: 18px; background: #141414; color: #C9A24A; display: flex; align-items: center; justify-content: center; font-weight: 700">4</div><div style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; color: #8C6A1C">ADVISE</div><div style="font-size: 20px; font-weight: 700; color: #141414">Help the business decide</div><div style="font-size: 15px; line-height: 1.55; color: #6F6A60">A management pack, a cash outlook and a package ready for the CPA to review and sign.</div></div>
+</div>
+</div>
+
+<!-- Feature 1: verification -->
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #8C6A1C">LEARN</div>
+<h3 style="margin: 0; font-size: 32px; line-height: 1.2; font-weight: 800; letter-spacing: -0.015em; color: #141414">Every statement proved to the cent</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #6F6A60">YOLTRIX checks the bank's printed totals, the running balance on every row, the dates, repeated pages, and a second, independent PDF reader. If anything disagrees, it says what and where.</p>
+<div style="display: flex; align-items: center; gap: 10px; background: #F6F1E3; border: 1px solid #E4DFD3; border-radius: 8px; padding: 12px 16px; font-size: 15px; color: #6B5014"><span style="font-weight: 700">Proved</span><span>Totals, running balance and second reader all agree.</span></div>
+</div>
+<div style="flex: 1 1 560px; min-width: 0"><img src="images/verify.jpg" alt="Verification screen: every check shows OK, with how it is checked" style="display: block; width: 100%; height: auto; border: 1px solid #E4DFD3; border-radius: 10px"></div>
+</div>
+
+<!-- Feature 2: categories -->
+<div style="background: #FAF8F3; border-top: 1px solid #E4DFD3; border-bottom: 1px solid #E4DFD3">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; display: flex; flex-wrap: wrap-reverse; gap: 56px; align-items: center">
+<div style="flex: 1 1 560px; min-width: 0"><img src="images/vendor.jpg" alt="New vendor check: an unknown supplier flagged with a question for the client" style="display: block; width: 100%; height: auto; border: 1px solid #E4DFD3; border-radius: 10px; background: #FFFFFF"></div>
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #8C6A1C">UNDERSTAND</div>
+<h3 style="margin: 0; font-size: 32px; line-height: 1.2; font-weight: 800; letter-spacing: -0.015em; color: #141414">A reason for every category, a question when it can't know</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #6F6A60">A rules library for each type of business suggests the category and explains why. It learns from every correction. When a bank line only says who was paid, not what was bought, it flags the line and asks.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #6F6A60">A new supplier is never guessed. YOLTRIX shows every line it touched and, if you choose, looks the name up online, sending only the vendor's name, never amounts or client details. Accept the answer once and it becomes a rule.</p>
+</div>
+</div>
+</div>
+
+<!-- Feature 3: close -->
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 56px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #8C6A1C">CONTROL</div>
+<h3 style="margin: 0; font-size: 32px; line-height: 1.2; font-weight: 800; letter-spacing: -0.015em; color: #141414">One list before a month can close</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #6F6A60">The month-end close gathers everything from every module. Must-fix items are fixed in their module; review items are signed off with a reason. When nothing is left, the month locks.</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<span style="background: #FBEAEA; color: #B3261E; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px">Must fix</span>
+<span style="background: #FCEBD9; color: #9A4F08; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px">Check</span>
+<span style="background: #F6F1E3; color: #6B5014; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px">Proved</span>
+</div>
+</div>
+<div style="flex: 1 1 560px; min-width: 0"><img src="images/close.jpg" alt="Month-end close: must fix, to review, signed off and status" style="display: block; width: 100%; height: auto; border: 1px solid #E4DFD3; border-radius: 10px"></div>
+</div>
+
+<!-- Construction -->
+<div id="construction" style="background: #FAF8F3; border-top: 1px solid #E4DFD3; border-bottom: 1px solid #E4DFD3">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #8C6A1C">CONSTRUCTION · IN PROGRESS</div>
+<h2 style="margin: 0; font-size: 40px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; color: #141414">Built for contractors who pay subcontractors.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #6F6A60">Construction books have their own rules: subcontracts that follow the main contract, retention held for years, and payment certificates that must match the bill of quantities. YOLTRIX is growing a construction package for them, one proved stage at a time.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 560px; min-width: 0"><img src="images/registry.jpg" alt="Companies and projects screen for an imaginary renovation contractor" style="display: block; width: 100%; height: auto; border: 1px solid #E4DFD3; border-radius: 10px; background: #FFFFFF"></div>
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<span style="align-self: flex-start; background: #F6F1E3; color: #6B5014; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px">Built</span>
+<h3 style="margin: 0; font-size: 26px; line-height: 1.25; font-weight: 800; color: #141414">Companies, accounts and projects</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #6F6A60">One record per company, checked for duplicates by business number. Each role gets its own account, so a subcontract and purchase orders with the same company never share a statement. New accounts wait for an admin's approval. Projects are numbered, with the main contract and each subcontract under them.</p>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<span style="align-self: flex-start; background: #FCEBD9; color: #9A4F08; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px">Designed, being built next</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #E4DFD3; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 18px; font-weight: 700; color: #141414">Subcontractor payment certificates</div><div style="font-size: 15px; line-height: 1.55; color: #6F6A60">Previous, this payment and up to date, line by line from the bill of quantities, with variation orders and backcharges.</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E4DFD3; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 18px; font-weight: 700; color: #141414">Approvals that can't be skipped</div><div style="font-size: 15px; line-height: 1.55; color: #6F6A60">Prepared, checked, contract department, accounts review, approved, then posted by the accountant.</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E4DFD3; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 18px; font-weight: 700; color: #141414">Retention, current and non-current</div><div style="font-size: 15px; line-height: 1.55; color: #6F6A60">Held per subcontractor and per project, split on the balance sheet by when it will be released.</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E4DFD3; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 18px; font-weight: 700; color: #141414">Project cost dashboard</div><div style="font-size: 15px; line-height: 1.55; color: #6F6A60">Budget against actual, work done to date by each subcontractor, and the cash expected in and out next month.</div></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Roadmap -->
+<div id="roadmap" style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #8C6A1C">WHAT WE ARE BUILDING NEXT</div>
+<h2 style="margin: 0; font-size: 40px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; color: #141414">One proved layer of accounting at a time.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #6F6A60">Each new module joins the same journey, the same checks and the same rule: client data stays on the computer.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<div style="border: 1px solid #E4DFD3; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="align-self: flex-start; background: #FCEBD9; color: #9A4F08; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px">Started</span><div style="font-size: 19px; font-weight: 700; color: #141414">Receivables</div><div style="font-size: 15px; line-height: 1.55; color: #6F6A60">Customer invoices, deposits and aging today; next, progress billing and holdbacks tied to each construction project.</div></div>
+<div style="border: 1px solid #E4DFD3; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="align-self: flex-start; background: #FCEBD9; color: #9A4F08; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px">Started</span><div style="font-size: 19px; font-weight: 700; color: #141414">Construction</div><div style="font-size: 15px; line-height: 1.55; color: #6F6A60">Companies, accounts and projects are built; payment certificates from the bill of quantities come next.</div></div>
+<div style="border: 1px solid #E4DFD3; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="align-self: flex-start; background: #FAF8F3; color: #6F6A60; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid #E4DFD3">Next</span><div style="font-size: 19px; font-weight: 700; color: #141414">Fixed assets</div><div style="font-size: 15px; line-height: 1.55; color: #6F6A60">An asset register with monthly depreciation, ready for the CPA's capital cost allowance.</div></div>
+<div style="border: 1px solid #E4DFD3; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="align-self: flex-start; background: #FAF8F3; color: #6F6A60; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid #E4DFD3">Next</span><div style="font-size: 19px; font-weight: 700; color: #141414">Inventory</div><div style="font-size: 15px; line-height: 1.55; color: #6F6A60">Monthly stock counts, cost of goods sold from real counts, stock at the lower of cost and net realisable value.</div></div>
+<div style="border: 1px solid #E4DFD3; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="align-self: flex-start; background: #FAF8F3; color: #6F6A60; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid #E4DFD3">Next</span><div style="font-size: 19px; font-weight: 700; color: #141414">Treasury</div><div style="font-size: 15px; line-height: 1.55; color: #6F6A60">Cash across every bank account, loans and their schedules, and a forecast of cash in and out.</div></div>
+</div>
+</div>
+
+<!-- Principles -->
+<div id="principles" style="background: #141414">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 720px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #C9A24A">THREE RULES IT NEVER BENDS</div>
+<h2 style="margin: 0; font-size: 40px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; color: #FFFFFF">Built the way a careful accountant works.</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+<div style="border: 1px solid #3A3630; border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 12px"><div style="font-size: 22px; font-weight: 700; color: #C9A24A">Privacy first</div><div style="font-size: 16px; line-height: 1.6; color: #BDB6A6">Client data stays on the computer. No module calls an AI model except through one consent gate, and only with the client's written consent and Canadian hosting.</div></div>
+<div style="border: 1px solid #3A3630; border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 12px"><div style="font-size: 22px; font-weight: 700; color: #C9A24A">AI suggests, the accountant decides</div><div style="font-size: 16px; line-height: 1.6; color: #BDB6A6">The software flags; the bookkeeper reviews; the CPA signs. Nothing is guessed silently, and every change is logged.</div></div>
+<div style="border: 1px solid #3A3630; border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 12px"><div style="font-size: 22px; font-weight: 700; color: #C9A24A">Every figure explained</div><div style="font-size: 16px; line-height: 1.6; color: #BDB6A6">Money is exact to the cent. Every category comes with its reason, and every check shows how it was done.</div></div>
+</div>
+</div>
+</div>
+
+<!-- Builder -->
+<div id="builder" style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #8C6A1C">THE BUILDER</div>
+<h2 style="margin: 0; font-size: 40px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; color: #141414">22 years closing the books. Now teaching software to help.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #6F6A60">I'm Anwar Ali. I spent 22 years in finance and accounting, most recently as Finance Manager at a diversified investment holding company in Riyadh. In Canada, at George Brown College, I completed the Applied AI Solutions Development Program, and I am now finishing the Cloud Computing Technologies program, working with Azure and AWS.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #6F6A60">YOLTRIX is where the two meet. It is a work in progress, and I share what I learn as I build it.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px">
+<a href="https://www.linkedin.com/in/anwar-ali-07484083/" target="_blank" rel="noopener" style="background: #141414; color: #C9A24A; text-decoration: none; font-weight: 700; font-size: 15px; padding: 15px 24px; border-radius: 6px">Connect on LinkedIn</a>
+</div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; border: 1px solid #E4DFD3; border-radius: 10px">
+<div style="padding: 20px 24px; border-bottom: 1px solid #E4DFD3; display: flex; justify-content: space-between; gap: 16px"><span style="font-size: 14px; color: #6F6A60">Finance and accounting</span><span style="font-size: 15px; font-weight: 600; color: #141414">22+ years</span></div>
+<div style="padding: 20px 24px; border-bottom: 1px solid #E4DFD3; display: flex; justify-content: space-between; gap: 16px"><span style="font-size: 14px; color: #6F6A60">Last role</span><span style="font-size: 15px; font-weight: 600; color: #141414; text-align: right">Finance Manager</span></div>
+<div style="padding: 20px 24px; border-bottom: 1px solid #E4DFD3; display: flex; justify-content: space-between; gap: 16px"><span style="font-size: 14px; color: #6F6A60">Applied AI</span><span style="font-size: 15px; font-weight: 600; color: #141414; text-align: right">George Brown College</span></div>
+<div style="padding: 20px 24px; border-bottom: 1px solid #E4DFD3; display: flex; justify-content: space-between; gap: 16px"><span style="font-size: 14px; color: #6F6A60">Cloud Computing</span><span style="font-size: 15px; font-weight: 600; color: #141414; text-align: right">George Brown College · in progress</span></div>
+<div style="padding: 20px 24px; display: flex; justify-content: space-between; gap: 16px"><span style="font-size: 14px; color: #6F6A60">Data</span><span style="font-size: 15px; font-weight: 600; color: #141414; text-align: right">SQL · Python · Power BI</span></div>
+</div>
+</div>
+
+<!-- Footer -->
+<div style="border-top: 1px solid #E4DFD3; background: #FAF8F3">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 32px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: #6F6A60">
+<span>YOLTRIX™ · a work in progress by Anwar Ali, Markham, Ontario</span>
+<span>Every screen shows an imaginary company, Cedarline Renovations Ltd. No real client information.</span>
+</div>
+</div>
+
+</div>
+</body>
+</html>
